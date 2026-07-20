@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RecruitIQ — Sign in</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body">
+  <div class="auth-grid">
+    <div class="auth-hero">
+      <div class="brand big">
+        <div class="brand-mark">RIQ</div>
+        <div><div class="brand-name">RecruitIQ</div><div class="brand-sub">AI Resume Intelligence</div></div>
+      </div>
+      <h1>Land interviews, not rejections.</h1>
+      <p>RecruitIQ analyses your resume against any job description, scores ATS-readiness, surfaces skill gaps and generates a personalised learning plan.</p>
+      <ul class="feature-list">
+        <li>⚡ Instant ATS scoring</li>
+        <li>🎯 Skill gap intelligence</li>
+        <li>📈 Career role recommendations</li>
+        <li>📄 Downloadable PDF reports</li>
+      </ul>
+    </div>
+
+    <div class="auth-card glass">
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to continue to your dashboard.</p>
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" name="email" class="input" required autocomplete="email" />
+        <label>Password</label>
+        <input type="password" name="password" class="input" required autocomplete="current-password" />
+        <label class="row gap small"><input type="checkbox" name="remember" checked /> Remember me</label>
+        <button type="submit" class="btn primary big full">Sign in</button>
+        <div id="loginError" class="error-text"></div>
+      </form>
+      <p class="muted center">No account? <a href="{{ url_for('register') }}">Create one</a></p>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+</body>
+</html>
